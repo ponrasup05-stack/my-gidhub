@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Dashboard - Career Portal</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="dashboard">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-brand">
+                <h2>🎓 Career Portal</h2>
+            </div>
+            <nav class="sidebar-menu">
+                <a href="dashboard.html" class="active">
+                    <span class="icon">📊</span>
+                    <span>Dashboard</span>
+                </a>
+                <a href="predictor.html">
+                    <span class="icon">🎯</span>
+                    <span>College Predictor</span>
+                </a>
+                <a href="comparator.html">
+                    <span class="icon">⚖️</span>
+                    <span>Course Comparator</span>
+                </a>
+                <a href="#saved">
+                    <span class="icon">⭐</span>
+                    <span>Saved Colleges</span>
+                </a>
+                <a href="#analytics">
+                    <span class="icon">📈</span>
+                    <span>Analytics</span>
+                </a>
+                <a href="#profile">
+                    <span class="icon">👤</span>
+                    <span>Profile Settings</span>
+                </a>
+                <a href="index.html">
+                    <span class="icon">🚪</span>
+                    <span>Logout</span>
+                </a>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Top Bar -->
+            <div class="top-bar">
+                <div class="search-bar">
+                    <input type="text" placeholder="Search colleges, courses, exams...">
+                </div>
+                <div class="user-menu">
+                    <div class="notification-icon">
+                        🔔
+                        <span class="notification-badge">3</span>
+                    </div>
+                    <div class="user-avatar">JS</div>
+                </div>
+            </div>
+
+            <!-- Content Area -->
+            <div class="content-area">
+                <div class="page-header">
+                    <h1>Welcome back, John!</h1>
+                    <p>Here's your personalized dashboard with recommendations</p>
+                </div>
+
+                <!-- Dashboard Stats -->
+                <div class="dashboard-grid">
+                    <div class="dashboard-card">
+                        <h3>Your Predicted Colleges</h3>
+                        <div class="value">24</div>
+                        <div class="change positive">↑ 3 new matches</div>
+                    </div>
+                    <div class="dashboard-card">
+                        <h3>Saved Colleges</h3>
+                        <div class="value">8</div>
+                        <div class="change">View all →</div>
+                    </div>
+                    <div class="dashboard-card">
+                        <h3>Comparisons Made</h3>
+                        <div class="value">12</div>
+                        <div class="change">This month</div>
+                    </div>
+                    <div class="dashboard-card">
+                        <h3>Profile Completion</h3>
+                        <div class="value">75%</div>
+                        <div class="change">Complete for better results</div>
+                    </div>
+                </div>
+
+                <!-- Quick Actions -->
+                <div class="card mb-4">
+                    <div class="card-header">
+                        <h3>Quick Actions</h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="flex gap-2" style="flex-wrap: wrap;">
+                            <a href="predictor.html" class="btn-primary">🎯 Predict Colleges</a>
+                            <a href="comparator.html" class="btn-secondary">⚖️ Compare Courses</a>
+                            <button class="btn-secondary" onclick="updateProfile()">✏️ Update Profile</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Your Profile Summary -->
+                <div class="card mb-4">
+                    <div class="card-header">
+                        <h3>Your Profile Summary</h3>
+                        <button class="btn-secondary" onclick="editProfile()">Edit</button>
+                    </div>
+                    <div class="card-body">
+                        <div class="form-grid">
+                            <div>
+                                <strong>Exam Type:</strong>
+                                <p>JEE Main</p>
+                            </div>
+                            <div>
+                                <strong>Marks/Rank:</strong>
+                                <p>Rank: 12,450</p>
+                            </div>
+                            <div>
+                                <strong>Category:</strong>
+                                <p>General</p>
+                            </div>
+                            <div>
+                                <strong>Preferred Location:</strong>
+                                <p>Delhi, Mumbai, Bangalore</p>
+                            </div>
+                            <div>
+                                <strong>Branch Preference:</strong>
+                                <p>Computer Science, Electronics</p>
+                            </div>
+                            <div>
+                                <strong>Budget Range:</strong>
+                                <p>₹2L - ₹5L per year</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Top Recommendations -->
+                <div class="card mb-4">
+                    <div class="card-header">
+                        <h3>Top College Recommendations</h3>
+                        <a href="predictor.html" class="link">View All</a>
+                    </div>
+                    <div class="card-body">
+                        <div class="table-container">
+                            <table class="table">
+                                <thead>
+                                    <tr>
+                                        <th>College Name</th>
+                                        <th>Course</th>
+                                        <th>Location</th>
+                                        <th>Admission Chance</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td><strong>IIIT Delhi</strong></td>
+                                        <td>B.Tech Computer Science</td>
+                                        <td>Delhi</td>
+                                        <td><span class="badge badge-success">High</span></td>
+                                        <td>
+                                            <button class="btn-primary" style="padding: 6px 12px; font-size: 14px;">View Details</button>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>NIT Trichy</strong></td>
+                                        <td>B.Tech Computer Science</td>
+                                        <td>Trichy</td>
+                                        <td><span class="badge badge-warning">Medium</span></td>
+                                        <td>
+                                            <button class="btn-primary" style="padding: 6px 12px; font-size: 14px;">View Details</button>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>BITS Pilani</strong></td>
+                                        <td>B.Tech Electronics</td>
+                                        <td>Pilani</td>
+                                        <td><span class="badge badge-success">High</span></td>
+                                        <td>
+                                            <button class="btn-primary" style="padding: 6px 12px; font-size: 14px;">View Details</button>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>VIT Vellore</strong></td>
+                                        <td>B.Tech Computer Science</td>
+                                        <td>Vellore</td>
+                                        <td><span class="badge badge-success">High</span></td>
+                                        <td>
+                                            <button class="btn-primary" style="padding: 6px 12px; font-size: 14px;">View Details</button>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Historical Cut-off Trends -->
+                <div class="card mb-4">
+                    <div class="card-header">
+                        <h3>Cut-off Trends for Your Profile</h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="chart-container">
+                            <canvas id="cutoffChart"></canvas>
+                        </div>
+                        <p class="text-center" style="color: var(--gray-600); margin-top: 16px;">
+                            Historical cut-off data for Computer Science in top NITs (2020-2024)
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Recent Activity -->
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Recent Activity</h3>
+                    </div>
+                    <div class="card-body">
+                        <div style="display: flex; flex-direction: column; gap: 16px;">
+                            <div class="flex-between" style="padding-bottom: 12px; border-bottom: 1px solid var(--gray-200);">
+                                <div>
+                                    <strong>College Prediction Run</strong>
+                                    <p style="color: var(--gray-600); font-size: 14px;">Found 24 matching colleges</p>
+                                </div>
+                                <span style="color: var(--gray-500); font-size: 14px;">2 hours ago</span>
+                            </div>
+                            <div class="flex-between" style="padding-bottom: 12px; border-bottom: 1px solid var(--gray-200);">
+                                <div>
+                                    <strong>Course Comparison</strong>
+                                    <p style="color: var(--gray-600); font-size: 14px;">Compared IIIT Delhi vs NIT Trichy</p>
+                                </div>
+                                <span style="color: var(--gray-500); font-size: 14px;">1 day ago</span>
+                            </div>
+                            <div class="flex-between" style="padding-bottom: 12px; border-bottom: 1px solid var(--gray-200);">
+                                <div>
+                                    <strong>Saved College</strong>
+                                    <p style="color: var(--gray-600); font-size: 14px;">Added BITS Pilani to favorites</p>
+                                </div>
+                                <span style="color: var(--gray-500); font-size: 14px;">2 days ago</span>
+                            </div>
+                            <div class="flex-between">
+                                <div>
+                                    <strong>Profile Updated</strong>
+                                    <p style="color: var(--gray-600); font-size: 14px;">Updated rank and preferences</p>
+                                </div>
+                                <span style="color: var(--gray-500); font-size: 14px;">3 days ago</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="dashboard.js"></script>
+</body>
+</html>

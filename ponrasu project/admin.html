@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel - Career Portal</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="dashboard">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-brand">
+                <h2>🎓 Admin Panel</h2>
+            </div>
+            <nav class="sidebar-menu">
+                <a href="admin.html" class="active">
+                    <span class="icon">📊</span>
+                    <span>Dashboard</span>
+                </a>
+                <a href="#users">
+                    <span class="icon">👥</span>
+                    <span>User Management</span>
+                </a>
+                <a href="#colleges">
+                    <span class="icon">🏫</span>
+                    <span>Colleges & Courses</span>
+                </a>
+                <a href="#cutoff">
+                    <span class="icon">📈</span>
+                    <span>Cut-off Data</span>
+                </a>
+                <a href="#placement">
+                    <span class="icon">💼</span>
+                    <span>Placement Data</span>
+                </a>
+                <a href="#algorithms">
+                    <span class="icon">⚙️</span>
+                    <span>Prediction Algorithms</span>
+                </a>
+                <a href="#reports">
+                    <span class="icon">📄</span>
+                    <span>Reports & Analytics</span>
+                </a>
+                <a href="index.html">
+                    <span class="icon">🚪</span>
+                    <span>Logout</span>
+                </a>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Top Bar -->
+            <div class="top-bar">
+                <div class="search-bar">
+                    <input type="text" placeholder="Search users, colleges, data...">
+                </div>
+                <div class="user-menu">
+                    <div class="notification-icon">
+                        🔔
+                        <span class="notification-badge">5</span>
+                    </div>
+                    <div class="user-avatar">AD</div>
+                </div>
+            </div>
+
+            <!-- Content Area -->
+            <div class="content-area">
+                <div class="page-header">
+                    <h1>Admin Dashboard</h1>
+                    <p>Manage users, colleges, and data</p>
+                </div>
+
+                <!-- Admin Stats -->
+                <div class="dashboard-grid">
+                    <div class="dashboard-card">
+                        <h3>Total Users</h3>
+                        <div class="value">50,245</div>
+                        <div class="change positive">↑ 8.5% from last month</div>
+                    </div>
+                    <div class="dashboard-card">
+                        <h3>Active Sessions</h3>
+                        <div class="value">1,234</div>
+                        <div class="change">Currently online</div>
+                    </div>
+                    <div class="dashboard-card">
+                        <h3>Colleges Listed</h3>
+                        <div class="value">5,000+</div>
+                        <div class="change positive">↑ 25 added this week</div>
+                    </div>
+                    <div class="dashboard-card">
+                        <h3>Predictions Today</h3>
+                        <div class="value">3,456</div>
+                        <div class="change positive">↑ 12% increase</div>
+                    </div>
+                </div>
+
+                <!-- User Management -->
+                <div class="card mb-4" id="users">
+                    <div class="card-header">
+                        <h3>User Management</h3>
+                        <div class="flex gap-2">
+                            <button class="btn-secondary" onclick="filterUsers('all')">All Users</button>
+                            <button class="btn-secondary" onclick="filterUsers('students')">Students</button>
+                            <button class="btn-secondary" onclick="filterUsers('counselors')">Counselors</button>
+                            <button class="btn-primary" onclick="addNewUser()">+ Add User</button>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <div class="table-container">
+                            <table class="table">
+                                <thead>
+                                    <tr>
+                                        <th>User ID</th>
+                                        <th>Name</th>
+                                        <th>Email</th>
+                                        <th>Role</th>
+                                        <th>Joined Date</th>
+                                        <th>Status</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>#12345</td>
+                                        <td>John Smith</td>
+                                        <td>john.smith@example.com</td>
+                                        <td><span class="badge badge-info">Student</span></td>
+                                        <td>Nov 15, 2025</td>
+                                        <td><span class="badge badge-success">Active</span></td>
+                                        <td>
+                                            <button class="btn-secondary" style="padding: 6px 12px; font-size: 14px;" onclick="editUser(1)">Edit</button>
+                                            <button class="btn-secondary" style="padding: 6px 12px; font-size: 14px;" onclick="deleteUser(1)">Delete</button>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>#12346</td>
+                                        <td>Sarah Johnson</td>
+                                        <td>sarah.j@example.com</td>
+                                        <td><span class="badge badge-warning">Counselor</span></td>
+                                        <td>Nov 10, 2025</td>
+                                        <td><span class="badge badge-success">Active</span></td>
+                                        <td>
+                                            <button class="btn-secondary" style="padding: 6px 12px; font-size: 14px;" onclick="editUser(2)">Edit</button>
+                                            <button class="btn-secondary" style="padding: 6px 12px; font-size: 14px;" onclick="deleteUser(2)">Delete</button>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>#12347</td>
+                                        <td>Mike Davis</td>
+                                        <td>mike.d@example.com</td>
+                                        <td><span class="badge badge-info">Student</span></td>
+                                        <td>Nov 8, 2025</td>
+                                        <td><span class="badge badge-danger">Inactive</span></td>
+                                        <td>
+                                            <button class="btn-secondary" style="padding: 6px 12px; font-size: 14px;" onclick="editUser(3)">Edit</button>
+                                            <button class="btn-secondary" style="padding: 6px 12px; font-size: 14px;" onclick="deleteUser(3)">Delete</button>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- College Management -->
+                <div class="card mb-4" id="colleges">
+                    <div class="card-header">
+                        <h3>Colleges & Courses Management</h3>
+                        <button class="btn-primary" onclick="addCollege()">+ Add College</button>
+                    </div>
+                    <div class="card-body">
+                        <div class="table-container">
+                            <table class="table">
+                                <thead>
+                                    <tr>
+                                        <th>College ID</th>
+                                        <th>College Name</th>
+                                        <th>Location</th>
+                                        <th>Courses</th>
+                                        <th>Ranking</th>
+                                        <th>Status</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>#C001</td>
+                                        <td><strong>NIT Trichy</strong></td>
+                                        <td>Trichy, Tamil Nadu</td>
+                                        <td>12 Courses</td>
+                                        <td>NIRF #12</td>
+                                        <td><span class="badge badge-success">Active</span></td>
+                                        <td>
+                                            <button class="btn-primary" style="padding: 6px 12px; font-size: 14px;" onclick="viewCollege(1)">View</button>
+                                            <button class="btn-secondary" style="padding: 6px 12px; font-size: 14px;" onclick="editCollege(1)">Edit</button>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>#C002</td>
+                                        <td><strong>IIIT Delhi</strong></td>
+                                        <td>Delhi</td>
+                                        <td>6 Courses</td>
+                                        <td>NIRF #25</td>
+                                        <td><span class="badge badge-success">Active</span></td>
+                                        <td>
+                                            <button class="btn-primary" style="padding: 6px 12px; font-size: 14px;" onclick="viewCollege(2)">View</button>
+                                            <button class="btn-secondary" style="padding: 6px 12px; font-size: 14px;" onclick="editCollege(2)">Edit</button>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>#C003</td>
+                                        <td><strong>BITS Pilani</strong></td>
+                                        <td>Pilani, Rajasthan</td>
+                                        <td>15 Courses</td>
+                                        <td>NIRF #18</td>
+                                        <td><span class="badge badge-success">Active</span></td>
+                                        <td>
+                                            <button class="btn-primary" style="padding: 6px 12px; font-size: 14px;" onclick="viewCollege(3)">View</button>
+                                            <button class="btn-secondary" style="padding: 6px 12px; font-size: 14px;" onclick="editCollege(3)">Edit</button>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Cut-off Data Upload -->
+                <div class="card mb-4" id="cutoff">
+                    <div class="card-header">
+                        <h3>Cut-off Data Management</h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="alert alert-info">
+                            <strong>ℹ️ Info:</strong> Upload cut-off data in CSV or Excel format. Ensure data includes college name, course, category, year, and cut-off rank/marks.
+                        </div>
+                        <form id="cutoffUploadForm">
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <label for="cutoffYear">Academic Year</label>
+                                    <select id="cutoffYear" name="cutoffYear" required>
+                                        <option value="">Select Year</option>
+                                        <option value="2025">2025</option>
+                                        <option value="2024">2024</option>
+                                        <option value="2023">2023</option>
+                                        <option value="2022">2022</option>
+                                        <option value="2021">2021</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="examType">Exam Type</label>
+                                    <select id="examType" name="examType" required>
+                                        <option value="">Select Exam</option>
+                                        <option value="jee-main">JEE Main</option>
+                                        <option value="jee-advanced">JEE Advanced</option>
+                                        <option value="neet">NEET</option>
+                                        <option value="state-exam">State Exams</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="cutoffFile">Upload File</label>
+                                    <input type="file" id="cutoffFile" name="cutoffFile" accept=".csv,.xlsx,.xls" required>
+                                </div>
+                            </div>
+                            <button type="submit" class="btn-primary mt-3">📤 Upload Cut-off Data</button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Placement Data -->
+                <div class="card mb-4" id="placement">
+                    <div class="card-header">
+                        <h3>Placement Data Management</h3>
+                    </div>
+                    <div class="card-body">
+                        <form id="placementForm">
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <label for="placementCollege">College</label>
+                                    <select id="placementCollege" name="placementCollege" required>
+                                        <option value="">Select College</option>
+                                        <option value="nit-trichy">NIT Trichy</option>
+                                        <option value="iiit-delhi">IIIT Delhi</option>
+                                        <option value="bits-pilani">BITS Pilani</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="placementYear">Placement Year</label>
+                                    <select id="placementYear" name="placementYear" required>
+                                        <option value="">Select Year</option>
+                                        <option value="2025">2025</option>
+                                        <option value="2024">2024</option>
+                                        <option value="2023">2023</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="avgPackage">Average Package (LPA)</label>
+                                    <input type="number" id="avgPackage" name="avgPackage" step="0.01" placeholder="e.g., 15.5" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="highestPackage">Highest Package (LPA)</label>
+                                    <input type="number" id="highestPackage" name="highestPackage" step="0.01" placeholder="e.g., 45" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="placementRate">Placement Rate (%)</label>
+                                    <input type="number" id="placementRate" name="placementRate" min="0" max="100" placeholder="e.g., 95" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="topRecruiters">Top Recruiters (comma-separated)</label>
+                                    <input type="text" id="topRecruiters" name="topRecruiters" placeholder="e.g., Google, Microsoft, Amazon" required>
+                                </div>
+                            </div>
+                            <button type="submit" class="btn-primary mt-3">💾 Save Placement Data</button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Algorithm Settings -->
+                <div class="card mb-4" id="algorithms">
+                    <div class="card-header">
+                        <h3>Prediction Algorithm Settings</h3>
+                    </div>
+                    <div class="card-body">
+                        <form id="algorithmForm">
+                            <div class="form-group">
+                                <label for="predictionModel">Prediction Model</label>
+                                <select id="predictionModel" name="predictionModel">
+                                    <option value="ml-based">Machine Learning Based</option>
+                                    <option value="statistical">Statistical Analysis</option>
+                                    <option value="hybrid">Hybrid Approach</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="accuracyThreshold">Minimum Accuracy Threshold (%)</label>
+                                <input type="number" id="accuracyThreshold" name="accuracyThreshold" min="0" max="100" value="85">
+                            </div>
+                            <div class="form-group">
+                                <label for="dataYears">Historical Data Years to Consider</label>
+                                <input type="number" id="dataYears" name="dataYears" min="1" max="10" value="5">
+                            </div>
+                            <div class="form-group">
+                                <label>Weight Factors</label>
+                                <div style="padding: 16px; background: var(--gray-100); border-radius: var(--border-radius);">
+                                    <div class="flex-between mb-2">
+                                        <span>Previous Cut-offs</span>
+                                        <input type="range" min="0" max="100" value="40" style="width: 200px;">
+                                        <span>40%</span>
+                                    </div>
+                                    <div class="flex-between mb-2">
+                                        <span>Seat Availability</span>
+                                        <input type="range" min="0" max="100" value="25" style="width: 200px;">
+                                        <span>25%</span>
+                                    </div>
+                                    <div class="flex-between mb-2">
+                                        <span>Category Trends</span>
+                                        <input type="range" min="0" max="100" value="20" style="width: 200px;">
+                                        <span>20%</span>
+                                    </div>
+                                    <div class="flex-between">
+                                        <span>Location Preference</span>
+                                        <input type="range" min="0" max="100" value="15" style="width: 200px;">
+                                        <span>15%</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <button type="submit" class="btn-primary mt-3">💾 Update Algorithm Settings</button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Reports & Analytics -->
+                <div class="card" id="reports">
+                    <div class="card-header">
+                        <h3>System Reports & Analytics</h3>
+                        <button class="btn-secondary" onclick="generateReport()">📊 Generate Report</button>
+                    </div>
+                    <div class="card-body">
+                        <div class="dashboard-grid">
+                            <div style="padding: 20px; background: var(--gray-100); border-radius: var(--border-radius);">
+                                <h4>User Activity</h4>
+                                <p style="font-size: 32px; font-weight: 700; color: var(--primary-color); margin: 12px 0;">85,234</p>
+                                <p style="color: var(--gray-600);">Total predictions this month</p>
+                            </div>
+                            <div style="padding: 20px; background: var(--gray-100); border-radius: var(--border-radius);">
+                                <h4>System Performance</h4>
+                                <p style="font-size: 32px; font-weight: 700; color: var(--success-color); margin: 12px 0;">99.8%</p>
+                                <p style="color: var(--gray-600);">Uptime this month</p>
+                            </div>
+                            <div style="padding: 20px; background: var(--gray-100); border-radius: var(--border-radius);">
+                                <h4>Data Accuracy</h4>
+                                <p style="font-size: 32px; font-weight: 700; color: var(--primary-color); margin: 12px 0;">94.2%</p>
+                                <p style="color: var(--gray-600);">Prediction accuracy</p>
+                            </div>
+                            <div style="padding: 20px; background: var(--gray-100); border-radius: var(--border-radius);">
+                                <h4>User Satisfaction</h4>
+                                <p style="font-size: 32px; font-weight: 700; color: var(--success-color); margin: 12px 0;">4.8/5</p>
+                                <p style="color: var(--gray-600);">Average rating</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="admin.js"></script>
+</body>
+</html>

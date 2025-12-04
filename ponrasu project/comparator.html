@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Course Comparator - Career Portal</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="dashboard">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-brand">
+                <h2>🎓 Career Portal</h2>
+            </div>
+            <nav class="sidebar-menu">
+                <a href="dashboard.html">
+                    <span class="icon">📊</span>
+                    <span>Dashboard</span>
+                </a>
+                <a href="predictor.html">
+                    <span class="icon">🎯</span>
+                    <span>College Predictor</span>
+                </a>
+                <a href="comparator.html" class="active">
+                    <span class="icon">⚖️</span>
+                    <span>Course Comparator</span>
+                </a>
+                <a href="#saved">
+                    <span class="icon">⭐</span>
+                    <span>Saved Colleges</span>
+                </a>
+                <a href="#analytics">
+                    <span class="icon">📈</span>
+                    <span>Analytics</span>
+                </a>
+                <a href="#profile">
+                    <span class="icon">👤</span>
+                    <span>Profile Settings</span>
+                </a>
+                <a href="index.html">
+                    <span class="icon">🚪</span>
+                    <span>Logout</span>
+                </a>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Top Bar -->
+            <div class="top-bar">
+                <div class="search-bar">
+                    <input type="text" placeholder="Search colleges, courses, exams...">
+                </div>
+                <div class="user-menu">
+                    <div class="notification-icon">
+                        🔔
+                        <span class="notification-badge">3</span>
+                    </div>
+                    <div class="user-avatar">JS</div>
+                </div>
+            </div>
+
+            <!-- Content Area -->
+            <div class="content-area">
+                <div class="page-header">
+                    <h1>Course Comparator</h1>
+                    <p>Compare courses across colleges to make informed decisions</p>
+                </div>
+
+                <!-- Selection Panel -->
+                <div class="card mb-4">
+                    <div class="card-header">
+                        <h3>Select Colleges to Compare</h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="form-grid" style="grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));">
+                            <div class="form-group">
+                                <label for="college1">College 1 *</label>
+                                <select id="college1" name="college1" required onchange="loadCourses(1)">
+                                    <option value="">Select College</option>
+                                    <option value="nit-trichy">NIT Trichy</option>
+                                    <option value="iiit-delhi">IIIT Delhi</option>
+                                    <option value="bits-pilani">BITS Pilani</option>
+                                    <option value="nit-surathkal">NIT Karnataka</option>
+                                    <option value="iiit-bangalore">IIIT Bangalore</option>
+                                    <option value="dtu">DTU Delhi</option>
+                                    <option value="nsit">NSUT Delhi</option>
+                                    <option value="vit">VIT Vellore</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="course1">Course 1 *</label>
+                                <select id="course1" name="course1" required>
+                                    <option value="">Select Course</option>
+                                    <option value="cse">B.Tech Computer Science</option>
+                                    <option value="ece">B.Tech Electronics</option>
+                                    <option value="mech">B.Tech Mechanical</option>
+                                    <option value="civil">B.Tech Civil</option>
+                                    <option value="it">B.Tech IT</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="college2">College 2 *</label>
+                                <select id="college2" name="college2" required onchange="loadCourses(2)">
+                                    <option value="">Select College</option>
+                                    <option value="nit-trichy">NIT Trichy</option>
+                                    <option value="iiit-delhi">IIIT Delhi</option>
+                                    <option value="bits-pilani">BITS Pilani</option>
+                                    <option value="nit-surathkal">NIT Karnataka</option>
+                                    <option value="iiit-bangalore">IIIT Bangalore</option>
+                                    <option value="dtu">DTU Delhi</option>
+                                    <option value="nsit">NSUT Delhi</option>
+                                    <option value="vit">VIT Vellore</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="course2">Course 2 *</label>
+                                <select id="course2" name="course2" required>
+                                    <option value="">Select Course</option>
+                                    <option value="cse">B.Tech Computer Science</option>
+                                    <option value="ece">B.Tech Electronics</option>
+                                    <option value="mech">B.Tech Mechanical</option>
+                                    <option value="civil">B.Tech Civil</option>
+                                    <option value="it">B.Tech IT</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="college3">College 3 (Optional)</label>
+                                <select id="college3" name="college3" onchange="loadCourses(3)">
+                                    <option value="">Select College</option>
+                                    <option value="nit-trichy">NIT Trichy</option>
+                                    <option value="iiit-delhi">IIIT Delhi</option>
+                                    <option value="bits-pilani">BITS Pilani</option>
+                                    <option value="nit-surathkal">NIT Karnataka</option>
+                                    <option value="iiit-bangalore">IIIT Bangalore</option>
+                                    <option value="dtu">DTU Delhi</option>
+                                    <option value="nsit">NSUT Delhi</option>
+                                    <option value="vit">VIT Vellore</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="course3">Course 3 (Optional)</label>
+                                <select id="course3" name="course3">
+                                    <option value="">Select Course</option>
+                                    <option value="cse">B.Tech Computer Science</option>
+                                    <option value="ece">B.Tech Electronics</option>
+                                    <option value="mech">B.Tech Mechanical</option>
+                                    <option value="civil">B.Tech Civil</option>
+                                    <option value="it">B.Tech IT</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="flex gap-2 mt-3">
+                            <button class="btn-primary" onclick="compareColleges()">⚖️ Compare Now</button>
+                            <button class="btn-secondary" onclick="clearComparison()">Clear</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Comparison Results -->
+                <div id="comparisonResults" style="display: none;">
+                    <!-- Summary Cards -->
+                    <div class="dashboard-grid mb-4">
+                        <div class="dashboard-card">
+                            <h3>Lowest Fees</h3>
+                            <div class="value" style="font-size: 20px;">NIT Trichy</div>
+                            <div class="change">₹1.5L per year</div>
+                        </div>
+                        <div class="dashboard-card">
+                            <h3>Best Placements</h3>
+                            <div class="value" style="font-size: 20px;">IIIT Delhi</div>
+                            <div class="change">₹18L avg package</div>
+                        </div>
+                        <div class="dashboard-card">
+                            <h3>Highest ROI</h3>
+                            <div class="value" style="font-size: 20px;">NIT Trichy</div>
+                            <div class="change">12x return</div>
+                        </div>
+                        <div class="dashboard-card">
+                            <h3>Best Ranking</h3>
+                            <div class="value" style="font-size: 20px;">IIIT Delhi</div>
+                            <div class="change">NIRF Rank #25</div>
+                        </div>
+                    </div>
+
+                    <!-- Detailed Comparison Table -->
+                    <div class="card mb-4">
+                        <div class="card-header">
+                            <h3>Detailed Comparison</h3>
+                            <button class="btn-secondary" onclick="exportComparison()">📥 Export PDF</button>
+                        </div>
+                        <div class="card-body">
+                            <div class="table-container">
+                                <table class="table">
+                                    <thead>
+                                        <tr>
+                                            <th style="min-width: 200px;">Parameter</th>
+                                            <th>NIT Trichy<br><small>B.Tech CSE</small></th>
+                                            <th>IIIT Delhi<br><small>B.Tech CSE</small></th>
+                                            <th>BITS Pilani<br><small>B.Tech CSE</small></th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td><strong>Annual Fees</strong></td>
+                                            <td>₹1.5 Lakhs <span class="badge badge-success">Lowest</span></td>
+                                            <td>₹3 Lakhs</td>
+                                            <td>₹4.5 Lakhs</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Total Course Fee</strong></td>
+                                            <td>₹6 Lakhs</td>
+                                            <td>₹12 Lakhs</td>
+                                            <td>₹18 Lakhs</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>NIRF Ranking</strong></td>
+                                            <td>#12</td>
+                                            <td>#25 <span class="badge badge-info">Rising</span></td>
+                                            <td>#18</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Cut-off Rank (General)</strong></td>
+                                            <td>12,000</td>
+                                            <td>11,500</td>
+                                            <td>8,500</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Average Package</strong></td>
+                                            <td>₹15 LPA</td>
+                                            <td>₹18 LPA <span class="badge badge-success">Highest</span></td>
+                                            <td>₹16 LPA</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Highest Package</strong></td>
+                                            <td>₹45 LPA</td>
+                                            <td>₹52 LPA <span class="badge badge-success">Best</span></td>
+                                            <td>₹48 LPA</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Placement Rate</strong></td>
+                                            <td>95%</td>
+                                            <td>98% <span class="badge badge-success">Best</span></td>
+                                            <td>96%</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Top Recruiters</strong></td>
+                                            <td>Google, Microsoft, Amazon</td>
+                                            <td>Google, Amazon, Adobe</td>
+                                            <td>Microsoft, Amazon, Goldman Sachs</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Infrastructure</strong></td>
+                                            <td>⭐⭐⭐⭐⭐</td>
+                                            <td>⭐⭐⭐⭐</td>
+                                            <td>⭐⭐⭐⭐⭐</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Faculty Rating</strong></td>
+                                            <td>4.5/5</td>
+                                            <td>4.7/5 <span class="badge badge-success">Best</span></td>
+                                            <td>4.6/5</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Research Output</strong></td>
+                                            <td>High</td>
+                                            <td>Very High <span class="badge badge-success">Best</span></td>
+                                            <td>High</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Hostel Facilities</strong></td>
+                                            <td>Excellent</td>
+                                            <td>Good</td>
+                                            <td>Excellent</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Location</strong></td>
+                                            <td>Trichy, Tamil Nadu</td>
+                                            <td>Delhi</td>
+                                            <td>Pilani, Rajasthan</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Campus Size</strong></td>
+                                            <td>800 acres</td>
+                                            <td>25 acres</td>
+                                            <td>328 acres</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Student-Faculty Ratio</strong></td>
+                                            <td>12:1</td>
+                                            <td>8:1 <span class="badge badge-success">Best</span></td>
+                                            <td>10:1</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>ROI (Return on Investment)</strong></td>
+                                            <td>12x <span class="badge badge-success">Best</span></td>
+                                            <td>7.5x</td>
+                                            <td>5x</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Alumni Network</strong></td>
+                                            <td>Strong</td>
+                                            <td>Growing</td>
+                                            <td>Very Strong <span class="badge badge-success">Best</span></td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Cut-off Trends Chart -->
+                    <div class="card mb-4">
+                        <div class="card-header">
+                            <h3>Historical Cut-off Trends</h3>
+                        </div>
+                        <div class="card-body">
+                            <div class="chart-container">
+                                <canvas id="cutoffChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Placement Trends Chart -->
+                    <div class="card mb-4">
+                        <div class="card-header">
+                            <h3>Placement Package Trends</h3>
+                        </div>
+                        <div class="card-body">
+                            <div class="chart-container">
+                                <canvas id="placementChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Career Outcomes -->
+                    <div class="card">
+                        <div class="card-header">
+                            <h3>Career Path Outcomes</h3>
+                        </div>
+                        <div class="card-body">
+                            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px;">
+                                <div>
+                                    <h4 style="margin-bottom: 12px;">NIT Trichy - CSE</h4>
+                                    <ul style="list-style: disc; padding-left: 20px; color: var(--gray-600);">
+                                        <li>Software Engineer (65%)</li>
+                                        <li>Data Scientist (15%)</li>
+                                        <li>Product Manager (10%)</li>
+                                        <li>Higher Studies (10%)</li>
+                                    </ul>
+                                </div>
+                                <div>
+                                    <h4 style="margin-bottom: 12px;">IIIT Delhi - CSE</h4>
+                                    <ul style="list-style: disc; padding-left: 20px; color: var(--gray-600);">
+                                        <li>Software Engineer (60%)</li>
+                                        <li>Research (20%)</li>
+                                        <li>Data Scientist (12%)</li>
+                                        <li>Entrepreneur (8%)</li>
+                                    </ul>
+                                </div>
+                                <div>
+                                    <h4 style="margin-bottom: 12px;">BITS Pilani - CSE</h4>
+                                    <ul style="list-style: disc; padding-left: 20px; color: var(--gray-600);">
+                                        <li>Software Engineer (55%)</li>
+                                        <li>Product Manager (15%)</li>
+                                        <li>Consultant (15%)</li>
+                                        <li>Higher Studies (15%)</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="comparator.js"></script>
+</body>
+</html>

@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>College Predictor - Career Portal</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="dashboard">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-brand">
+                <h2>🎓 Career Portal</h2>
+            </div>
+            <nav class="sidebar-menu">
+                <a href="dashboard.html">
+                    <span class="icon">📊</span>
+                    <span>Dashboard</span>
+                </a>
+                <a href="predictor.html" class="active">
+                    <span class="icon">🎯</span>
+                    <span>College Predictor</span>
+                </a>
+                <a href="comparator.html">
+                    <span class="icon">⚖️</span>
+                    <span>Course Comparator</span>
+                </a>
+                <a href="#saved">
+                    <span class="icon">⭐</span>
+                    <span>Saved Colleges</span>
+                </a>
+                <a href="#analytics">
+                    <span class="icon">📈</span>
+                    <span>Analytics</span>
+                </a>
+                <a href="#profile">
+                    <span class="icon">👤</span>
+                    <span>Profile Settings</span>
+                </a>
+                <a href="index.html">
+                    <span class="icon">🚪</span>
+                    <span>Logout</span>
+                </a>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Top Bar -->
+            <div class="top-bar">
+                <div class="search-bar">
+                    <input type="text" placeholder="Search colleges, courses, exams...">
+                </div>
+                <div class="user-menu">
+                    <div class="notification-icon">
+                        🔔
+                        <span class="notification-badge">3</span>
+                    </div>
+                    <div class="user-avatar">JS</div>
+                </div>
+            </div>
+
+            <!-- Content Area -->
+            <div class="content-area">
+                <div class="page-header">
+                    <h1>College Predictor</h1>
+                    <p>Find colleges that match your marks, rank, and preferences</p>
+                </div>
+
+                <!-- Prediction Form -->
+                <div class="card mb-4">
+                    <div class="card-header">
+                        <h3>Enter Your Details</h3>
+                    </div>
+                    <div class="card-body">
+                        <form id="predictorForm">
+                            <div class="form-grid">
+                                <!-- Exam Type -->
+                                <div class="form-group">
+                                    <label for="examType">Exam Type *</label>
+                                    <select id="examType" name="examType" required>
+                                        <option value="">Select Exam</option>
+                                        <option value="jee-main">JEE Main</option>
+                                        <option value="jee-advanced">JEE Advanced</option>
+                                        <option value="neet">NEET</option>
+                                        <option value="mht-cet">MHT CET</option>
+                                        <option value="kcet">KCET</option>
+                                        <option value="wbjee">WBJEE</option>
+                                        <option value="ts-eamcet">TS EAMCET</option>
+                                        <option value="ap-eamcet">AP EAMCET</option>
+                                        <option value="comedk">COMEDK</option>
+                                        <option value="bitsat">BITSAT</option>
+                                    </select>
+                                </div>
+
+                                <!-- Input Type -->
+                                <div class="form-group">
+                                    <label for="inputType">Enter By *</label>
+                                    <select id="inputType" name="inputType" required onchange="toggleInput()">
+                                        <option value="rank">Rank</option>
+                                        <option value="marks">Marks/Percentile</option>
+                                    </select>
+                                </div>
+
+                                <!-- Rank Input -->
+                                <div class="form-group" id="rankInput">
+                                    <label for="rank">Your Rank *</label>
+                                    <input type="number" id="rank" name="rank" placeholder="e.g., 12450">
+                                </div>
+
+                                <!-- Marks Input -->
+                                <div class="form-group" id="marksInput" style="display: none;">
+                                    <label for="marks">Your Marks/Percentile *</label>
+                                    <input type="number" id="marks" name="marks" step="0.01" placeholder="e.g., 95.5">
+                                </div>
+
+                                <!-- Category -->
+                                <div class="form-group">
+                                    <label for="category">Category *</label>
+                                    <select id="category" name="category" required>
+                                        <option value="">Select Category</option>
+                                        <option value="general">General</option>
+                                        <option value="obc">OBC</option>
+                                        <option value="sc">SC</option>
+                                        <option value="st">ST</option>
+                                        <option value="ews">EWS</option>
+                                    </select>
+                                </div>
+
+                                <!-- Gender -->
+                                <div class="form-group">
+                                    <label for="gender">Gender *</label>
+                                    <select id="gender" name="gender" required>
+                                        <option value="">Select Gender</option>
+                                        <option value="male">Male</option>
+                                        <option value="female">Female</option>
+                                        <option value="other">Other</option>
+                                    </select>
+                                </div>
+
+                                <!-- Domicile -->
+                                <div class="form-group">
+                                    <label for="domicile">Home State *</label>
+                                    <select id="domicile" name="domicile" required>
+                                        <option value="">Select State</option>
+                                        <option value="delhi">Delhi</option>
+                                        <option value="maharashtra">Maharashtra</option>
+                                        <option value="karnataka">Karnataka</option>
+                                        <option value="tamil-nadu">Tamil Nadu</option>
+                                        <option value="uttar-pradesh">Uttar Pradesh</option>
+                                        <option value="west-bengal">West Bengal</option>
+                                        <option value="rajasthan">Rajasthan</option>
+                                        <option value="gujarat">Gujarat</option>
+                                        <option value="andhra-pradesh">Andhra Pradesh</option>
+                                        <option value="telangana">Telangana</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="form-group mt-3">
+                                <label>Preferred Locations</label>
+                                <div style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px;">
+                                    <label class="checkbox-label">
+                                        <input type="checkbox" name="location" value="delhi"> Delhi NCR
+                                    </label>
+                                    <label class="checkbox-label">
+                                        <input type="checkbox" name="location" value="mumbai"> Mumbai
+                                    </label>
+                                    <label class="checkbox-label">
+                                        <input type="checkbox" name="location" value="bangalore"> Bangalore
+                                    </label>
+                                    <label class="checkbox-label">
+                                        <input type="checkbox" name="location" value="hyderabad"> Hyderabad
+                                    </label>
+                                    <label class="checkbox-label">
+                                        <input type="checkbox" name="location" value="chennai"> Chennai
+                                    </label>
+                                    <label class="checkbox-label">
+                                        <input type="checkbox" name="location" value="pune"> Pune
+                                    </label>
+                                    <label class="checkbox-label">
+                                        <input type="checkbox" name="location" value="kolkata"> Kolkata
+                                    </label>
+                                </div>
+                            </div>
+
+                            <div class="form-group mt-3">
+                                <label>Branch Preferences</label>
+                                <div style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px;">
+                                    <label class="checkbox-label">
+                                        <input type="checkbox" name="branch" value="cse"> Computer Science
+                                    </label>
+                                    <label class="checkbox-label">
+                                        <input type="checkbox" name="branch" value="ece"> Electronics
+                                    </label>
+                                    <label class="checkbox-label">
+                                        <input type="checkbox" name="branch" value="mechanical"> Mechanical
+                                    </label>
+                                    <label class="checkbox-label">
+                                        <input type="checkbox" name="branch" value="civil"> Civil
+                                    </label>
+                                    <label class="checkbox-label">
+                                        <input type="checkbox" name="branch" value="electrical"> Electrical
+                                    </label>
+                                    <label class="checkbox-label">
+                                        <input type="checkbox" name="branch" value="it"> Information Technology
+                                    </label>
+                                </div>
+                            </div>
+
+                            <div class="form-group mt-3">
+                                <label for="budgetRange">Annual Budget Range</label>
+                                <select id="budgetRange" name="budgetRange">
+                                    <option value="">Any Budget</option>
+                                    <option value="0-1">Under ₹1 Lakh</option>
+                                    <option value="1-2">₹1-2 Lakhs</option>
+                                    <option value="2-5">₹2-5 Lakhs</option>
+                                    <option value="5-10">₹5-10 Lakhs</option>
+                                    <option value="10+">Above ₹10 Lakhs</option>
+                                </select>
+                            </div>
+
+                            <div class="flex gap-2 mt-4">
+                                <button type="submit" class="btn-primary">🎯 Predict Colleges</button>
+                                <button type="reset" class="btn-secondary">Reset</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Results Section -->
+                <div id="resultsSection" style="display: none;">
+                    <!-- Filter Options -->
+                    <div class="card mb-4">
+                        <div class="card-header">
+                            <h3>Filter Results</h3>
+                        </div>
+                        <div class="card-body">
+                            <div class="flex gap-2" style="flex-wrap: wrap;">
+                                <button class="btn-secondary" onclick="filterByChance('high')">High Chance</button>
+                                <button class="btn-secondary" onclick="filterByChance('medium')">Medium Chance</button>
+                                <button class="btn-secondary" onclick="filterByChance('low')">Low Chance</button>
+                                <button class="btn-secondary" onclick="filterByType('nit')">NITs</button>
+                                <button class="btn-secondary" onclick="filterByType('iiit')">IIITs</button>
+                                <button class="btn-secondary" onclick="filterByType('gfti')">GFTIs</button>
+                                <button class="btn-secondary" onclick="clearFilters()">Clear Filters</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Results Table -->
+                    <div class="card">
+                        <div class="card-header">
+                            <h3>Predicted Colleges (<span id="resultCount">0</span> matches)</h3>
+                            <button class="btn-secondary" onclick="exportResults()">📥 Export PDF</button>
+                        </div>
+                        <div class="card-body">
+                            <div class="table-container">
+                                <table class="table" id="resultsTable">
+                                    <thead>
+                                        <tr>
+                                            <th>College</th>
+                                            <th>Branch</th>
+                                            <th>Location</th>
+                                            <th>Fees (Annual)</th>
+                                            <th>Previous Cut-off</th>
+                                            <th>Admission Chance</th>
+                                            <th>Actions</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="resultsBody">
+                                        <!-- Sample Results -->
+                                        <tr>
+                                            <td><strong>NIT Trichy</strong></td>
+                                            <td>Computer Science</td>
+                                            <td>Trichy, Tamil Nadu</td>
+                                            <td>₹1.5L</td>
+                                            <td>Rank: 12,000</td>
+                                            <td><span class="badge badge-success">High</span></td>
+                                            <td>
+                                                <button class="btn-primary" style="padding: 6px 12px; font-size: 14px;" onclick="viewDetails(1)">View</button>
+                                                <button class="btn-secondary" style="padding: 6px 12px; font-size: 14px;" onclick="saveCollege(1)">⭐</button>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>IIIT Delhi</strong></td>
+                                            <td>Computer Science</td>
+                                            <td>Delhi</td>
+                                            <td>₹3L</td>
+                                            <td>Rank: 11,500</td>
+                                            <td><span class="badge badge-success">High</span></td>
+                                            <td>
+                                                <button class="btn-primary" style="padding: 6px 12px; font-size: 14px;" onclick="viewDetails(2)">View</button>
+                                                <button class="btn-secondary" style="padding: 6px 12px; font-size: 14px;" onclick="saveCollege(2)">⭐</button>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>NIT Karnataka</strong></td>
+                                            <td>Electronics</td>
+                                            <td>Surathkal, Karnataka</td>
+                                            <td>₹1.5L</td>
+                                            <td>Rank: 13,200</td>
+                                            <td><span class="badge badge-warning">Medium</span></td>
+                                            <td>
+                                                <button class="btn-primary" style="padding: 6px 12px; font-size: 14px;" onclick="viewDetails(3)">View</button>
+                                                <button class="btn-secondary" style="padding: 6px 12px; font-size: 14px;" onclick="saveCollege(3)">⭐</button>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>IIIT Bangalore</strong></td>
+                                            <td>Computer Science</td>
+                                            <td>Bangalore, Karnataka</td>
+                                            <td>₹3.5L</td>
+                                            <td>Rank: 10,800</td>
+                                            <td><span class="badge badge-success">High</span></td>
+                                            <td>
+                                                <button class="btn-primary" style="padding: 6px 12px; font-size: 14px;" onclick="viewDetails(4)">View</button>
+                                                <button class="btn-secondary" style="padding: 6px 12px; font-size: 14px;" onclick="saveCollege(4)">⭐</button>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>DTU Delhi</strong></td>
+                                            <td>Computer Science</td>
+                                            <td>Delhi</td>
+                                            <td>₹2L</td>
+                                            <td>Rank: 12,800</td>
+                                            <td><span class="badge badge-warning">Medium</span></td>
+                                            <td>
+                                                <button class="btn-primary" style="padding: 6px 12px; font-size: 14px;" onclick="viewDetails(5)">View</button>
+                                                <button class="btn-secondary" style="padding: 6px 12px; font-size: 14px;" onclick="saveCollege(5)">⭐</button>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- College Details Modal -->
+    <div id="collegeModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modalCollegeName">College Details</h3>
+                <span class="modal-close" onclick="closeModal()">&times;</span>
+            </div>
+            <div class="modal-body" id="modalBody">
+                <!-- Details will be loaded here -->
+            </div>
+            <div class="modal-footer">
+                <button class="btn-secondary" onclick="closeModal()">Close</button>
+                <button class="btn-primary" onclick="compareCollege()">Add to Compare</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="predictor.js"></script>
+</body>
+</html>
